@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block extra_css %}
+<style>
+  .option:hover{
+    background-color: #68c3ff;
+    border-radius: 7px;
+  }
+  .option.selected {
+    border-radius: 7px;
+    background-color: #53afec; /* Highlight color for selected options */
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <h1 class="text-primary p-2">Prelims Quiz</h1>
+  <div id="quiz-instruction" class="p-2">
+    <p>
+      The following Quiz is based on the Hindu, PIB and other news sources. It
+      is a current events based quiz. Solving these questions will help retain
+      both concepts and facts relevant to UPSC IAS civil services exam. To view
+      Solutions, follow these instructions:
+    </p>
+
+    <ol>
+      <li>Click on – ‘Start Quiz’ button</li>
+      <li>Solve Questions</li>
+      <li>Click on ‘Quiz Summary’ button</li>
+      <li>Click on ‘Finish Quiz’ button</li>
+      <li>
+        Now click on ‘View Questions’ button – here you will see solutions and
+        links.
+      </li>
+    </ol>
+    <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+  </div>
+  <div
+    class="bg-light p-4 m-3 border shadow rounded fs-5"
+    id="daily-quiz-result"
+    style="display: none"
+  >
+    <p class="fw-bolder">Results:</p>
+    <p id="result-text"></p>
+    <p id="time-text">Your time:</p>
+  </div>
+  <div class="p-2" id="daily-quiz" style="display: none">
+    {% for question in questions %}
+
+    <div class="question bg-light p-4">
+      <p class="h5 lh-base">{{ forloop.counter }}. {{ question.question_text | linebreaksbr}}</p>
+      <div class="p-2">
+        <form>
+          <div class="option p-2 fs-5" id="option1" onclick="selectOption(this)">
+            <label>
+              <input type="radio" name="choice" value="1" />
+              {{ question.option_1 }}
+            </label>
+          </div>
+          <div class="option p-2 fs-5" id="option2" onclick="selectOption(this)">
+            <label>
+              <input type="radio" name="choice" value="2" />
+              {{ question.option_2 }}
+            </label>
+          </div>
+          <div class="option p-2 fs-5" id="option3" onclick="selectOption(this)">
+            <label>
+              <input type="radio" name="choice" value="3" />
+              {{ question.option_3 }}
+            </label>
+          </div>
+          <div class="option p-2 fs-5" id="option4" onclick="selectOption(this)">
+            <label>
+              <input type="radio" name="choice" value="4" />
+              {{ question.option_4 }}
+            </label>
+          </div>
+        </form>
+      </div>
+
+      <div
+        class="mt-4"
+        id="daily-quiz-explation"
+        style="display: none"
+      >
+        <p class="fs-5 fw-bolder" id="correctOption">Correct: Option </p>
+        <p class="fs-5 fw-bolder">Explanation:</p><p class="fs-5" id="explanation"></p>
+      </div>
+    </div>
+    <br />
+    {% endfor %}
+    <button class="btn btn-primary" onclick="submitQuiz()">Submit Quiz</button>
+  </div>
+</div>
+<script>
+  let startTime;
+
+  function startQuiz() {
+    startTime = Date.now();
+    document.getElementById("quiz-instruction").style.display = "none";
+    document.getElementById("daily-quiz").style.display = "block";
+  }
+
+  function submitQuiz() {
+    let elapsedTime = Math.floor((Date.now() - startTime) / 1000);
+    let questions = JSON.parse("{{ questions_json|escapejs }}");
+    let totalQuestions = questions.length;
+    let correctAnswers = 0;
+    let selectedChoices = document.querySelectorAll(
+      'input[name="choice"]:checked'
+    );
+
+    for (let i = 0; i < totalQuestions; i++) {
+      let selectedChoice = selectedChoices[i];
+      let correctOption = parseInt(questions[i].correct_option);
+
+      if (selectedChoice) {
+        let selectedValue = selectedChoice.value;
+        let correctOption = parseInt(questions[i].correct_option);
+        let optionDiv = selectedChoice
+          .closest(".question")
+          .querySelector(`#option${selectedValue}`);
+
+        if (parseInt(selectedValue) === correctOption) {
+          correctAnswers++;
+          optionDiv.style.backgroundColor = "#74e893";
+        } else {
+          optionDiv.style.backgroundColor = "#ed6673";
+          let correctOptionDiv = selectedChoice
+            .closest(".question")
+            .querySelector(`#option${correctOption}`);
+          correctOptionDiv.style.backgroundColor = "#74e893";
+        }
+      }
+      else{
+        let questionDiv = document.querySelectorAll('.question')[i];
+        if (questionDiv) {
+            let correctOptionDiv = questionDiv.querySelector(`#option${correctOption}`);
+            if (correctOptionDiv) {
+                correctOptionDiv.style.backgroundColor = "#74e893";
+            }
+        }
+      }
+    }
+
+    let correctOptionEl = document.querySelectorAll(
+      "#daily-quiz-explation #correctOption"
+    );
+    let explanationEl = document.querySelectorAll(
+      "#daily-quiz-explation #explanation"
+    );
+
+    for (let i = 0; i < totalQuestions; i++) {
+      correctOptionEl[i].innerText += questions[i].correct_option;
+      explanationEl[i].innerText += questions[i].explanation;
+    }
+    let quizEexplantion = document.querySelectorAll("#daily-quiz-explation");
+    quizEexplantion.forEach((ele) => {
+      ele.style.display = "block";
+    });
+
+    let resultText =
+      "Your Score: " + correctAnswers + " out of " + totalQuestions;
+    let timeText = "Time Taken: " + elapsedTime + " seconds";
+    let dailyQuizResult = document.getElementById("daily-quiz-result");
+    dailyQuizResult.style.display = "block";
+    let resultTextEl = document.getElementById("result-text");
+    resultTextEl.innerText = resultText;
+    document.getElementById("time-text").innerText = timeText;
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+
+    let options = document.querySelectorAll(".option");
+    options.forEach((opt) => {
+      opt.classList.remove("selected");
+      opt.style.pointerEvents = "none"; // Disable pointer events on options
+    });
+  }
+
+  function selectOption(option) {
+    let questionDiv = option.closest('.question');
+    let options = questionDiv.querySelectorAll('.option');
+    
+    options.forEach((opt) => {
+      opt.classList.remove("selected");
+      opt.querySelector("input[type='radio']").checked = false;
+    });
+
+    option.classList.add("selected");
+    option.querySelector("input[type='radio']").checked = true;
+  
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_css %}
+<style>
+  .video-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 75%;
+      height: 75%;
+      z-index: 1000;
+  }
+  .video-popup iframe {
+      width: 100%;
+      height: 100%;
+  }
+  .video-popup .close-btn {
+      position: absolute;
+      top: -45px;
+      right: -7px;
+      font-size: 40px;
+      cursor: pointer;  
+  }
+  .video-popup .close-btn:hover{
+    color: white;
+  }
+  .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+  }
+  .play-button-overlay {
+    position: relative;
+    display: inline-block;
+  }
+
+  .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgb(29, 110, 133,0.8);
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 30px;
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    z-index: 10;
+    cursor: pointer;
+  }
+  
+  .accordion {
+  width: 100%;
+}
+
+.accordion-item {
+  background-color: #fff;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+}
+
+.accordion-header {
+  padding: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion-content {
+  display: none;
+  padding: 10px;
+}
+
+.open .accordion-content {
+            display: block;
+        }
+</style>
+{% endblock %}
+{% block content %}
+<div class="heading p-4" style="background: linear-gradient(90deg, rgb(39, 38, 38) 0%, rgb(146, 143, 143) 50%, rgb(255, 255, 255) 100%);">
+  <h1 class="text-white">UPSC Prelims</h1>
+</div>
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md me-2 order-md-first">
+      <div class="container play-button-overlay">
+        <a href="#" id="openPopup">
+            <img src="{% static 'Images/course1.jpg' %}" alt="intro" height="400px" width="100%"/>
+            <span class="play-button"><i class='bx bx-play'></i></span>
+          </a>
+      </div>
+    
+      <div class="overlay" id="overlay"></div>
+    
+      <div class="video-popup" id="videoPopup">
+          <div class="close-btn" id="closePopup">&times;</div>
+          <iframe id="videoFrame" src="https://www.youtube.com/embed/YUxyEKcglAQ?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="container mt-2 p-4">
+        <h5>Details</h5>
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odio alias vel sunt placeat assumenda deleniti omnis, saepe voluptates ratione quas, doloribus recusandae maiores nisi repellat facilis sapiente earum repellendus cupiditate aspernatur rem eos veniam repudiandae. Quas officiis tempore, cumque dolor suscipit amet repudiandae harum temporibus nesciunt ullam soluta laborum, porro error, odio autem esse qui vitae officia aliquid animi excepturi. Impedit commodi qui laborum? Fuga inventore ut aliquam expedita voluptatem veritatis cum, a, vitae, dolore sunt molestias placeat temporibus quidem ea! Accusamus maiores saepe officiis nihil veniam placeat laborum ad itaque necessitatibus! Hic quos, aliquam quaerat deleniti et ratione cupiditate.</p>
+      </div>
+      <div class="accordion">
+        <h4 class="py-4">Frequently Asked Questions</h4>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            Item 1
+            <span class="icon"><i class='bx bx-plus fs-5 fw-bolder'></i></span>
+          </div>
+          <div class="accordion-content">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse accumsan neque condimentum leo interdum, et gravida orci porttitor. 
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            Item 2
+            <span class="icon"><i class='bx bx-plus fs-5 fw-bolder'></i></span>
+          </div>
+          <div class="accordion-content bg-white">
+            Aliquam erat volutpat. In a odio eu lacus varius malesuada. Nulla eu facilisis felis. Integer eu magna vel risus tincidunt aliquet. 
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            Item 3
+            <span class="icon"><i class='bx bx-plus fs-5 fw-bolder'></i></span>
+          </div>
+          <div class="accordion-content">
+            Curabitur varius magna in mauris mattis, ut sagittis orci sagittis. In vitae elementum tellus. Fusce sed venenatis ipsum, in congue quam. 
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card" style="position: -webkit-sticky; position: sticky; top: 80px; z-index: 1;">
+        <img src="{% static 'Images/course1.jpg' %}" class="card-img-top" alt="" style="height: 250px; width: 100%" />
+        <div class="card-body">
+          <h5 class="card-title">UPSC PRELIMS COURSE</h5>
+          <div class="d-flex mt-3">
+            <div><b>₹30000</b></div>
+            <div class="ms-auto">
+              <button class="btn btn-primary">Enroll</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% block extra_js %}
+<script>
+  // Load the YouTube API script
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+  var player;
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('videoFrame');
+  }
+
+  document.getElementById('openPopup').addEventListener('click', function(event) {
+    event.preventDefault();
+    document.getElementById('overlay').style.display = 'block';
+    document.getElementById('videoPopup').style.display = 'block';
+  });
+
+  document.getElementById('closePopup').addEventListener('click', function() {
+    document.getElementById('overlay').style.display = 'none';
+    document.getElementById('videoPopup').style.display = 'none';
+    if (player && player.stopVideo) {
+      player.stopVideo();
+    }
+  });
+
+  document.getElementById('overlay').addEventListener('click', function() {
+    document.getElementById('overlay').style.display = 'none';
+    document.getElementById('videoPopup').style.display = 'none';
+    if (player && player.stopVideo) {
+      player.stopVideo();
+    }
+  });
+
+
+
+ const accordionItems = document.querySelectorAll(".accordion-item");
+
+accordionItems.forEach(item =>
+  item.addEventListener("click", () => {
+    const isItemOpen = item.classList.contains("open");
+    accordionItems.forEach(item =>{ 
+      item.classList.remove("open")
+      item.querySelector(".icon i").classList.replace('bx-minus', 'bx-plus');
+    });
+    if (!isItemOpen) {
+      item.classList.toggle("open");
+      item.querySelector(".icon i").classList.replace('bx-plus', 'bx-minus');
+    }
+  })
+);
+</script>
+{% endblock %}
+{% endblock %}

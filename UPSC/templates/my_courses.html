@@ -1,0 +1,26 @@
+{% extends 'base.html'%} {% load static%} {% block content%} 
+<div class="container-fluid p-5" style="color:#ffffff ; background: linear-gradient(90deg, rgba(131,58,180,1) 0%, rgba(253,29,29,1) 50%, rgb(236, 96, 3) 100%); ">
+    <h2>My Courses</h2>
+</div>
+
+<div class="container mt-5 p-2 border" style="height: 500px;  overflow-y: auto; overflow-x: hidden;">
+    {% for _ in "x"|rjust:10 %}
+    <div class="row py-4 px-3 mb-2">
+        <div class="col-md-4">
+          <img
+            src="{% static 'Images/course1.jpg' %}"
+            alt="corse1"
+            class="boder rounded img-fluid"
+            style="height: 200px; width: 100%"
+          />
+        </div>
+        <div class="col-md-8">
+          <h2>PSIR Mentorship Course for 2024 Batch 3</h2>
+          <p>Purchased</p>
+          <p>25 Oct 2024 - 30 Sep 2025</p>
+          </div>
+          </div>
+    {% endfor %}
+              
+</div>
+{% endblock %}

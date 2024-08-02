@@ -1,0 +1,55 @@
+{% extends "base.html" %} {% load static %} {% block content %}
+<div class="container mt-5 p-2">
+    <h2>PSIR Mentorship Course for 2024 Batch 3</h2>
+            <p>Purchased</p>
+            <p>25 Oct 2024 - 30 Sep 2025</p>
+</div>    
+<div class="container mt-3 p-3 border shadow">
+    <h4>Content</h4>
+    <hr>
+    <div class="container mt-4">
+        <div class="container mt-3" style="border-bottom: 1px solid rgb(197, 196, 196);">
+        <div class="container p-0 justify-content-between d-flex cursor-pointer my-course-videos">
+        <p class="fs-5 fw-bold">Videos</p>
+        <i class="bx bxs-chevron-down fs-4"></i>
+        </div>
+        <div class="container border p-0 my-course-videos-list mb-2" style="display: block;">
+            {% for _ in "x"|rjust:5 %}
+            <a href="{% url 'my_courses_view_content' %}" class="text-decoration-none text-black">
+                <div class="p-3 d-flex" style="border-bottom: 1px solid rgb(197, 196, 196);">
+                    <i class='bx bx-play-circle fs-4 me-2'></i>  
+                    Video 1
+                </div>
+            </a>
+            {% endfor %}
+            </div>
+    </div>
+        <div class="container mt-3">
+            <div class="container p-0 justify-content-between d-flex my-course-meterials">
+            <p class="fs-5 fw-bold">Meterials</p>
+            <i class="bx bxs-chevron-down fs-4"></i>
+            </div>
+            <div class="container border p-0 my-course-meterials-list" style="display: none;">
+                <div class="p-3 d-flex" style="border-bottom: 1px solid rgb(197, 196, 196);"><i class='bx bx-play-circle fs-4 me-2'></i>  Video 1</div>
+                <div class="p-3 d-flex" style="border-bottom: 1px solid rgb(197, 196, 196);"><i class='bx bx-play-circle fs-4 me-2'></i>  Video 1</div>
+                <div class="p-3 d-flex" style="border-bottom: 1px solid rgb(197, 196, 196);"><i class='bx bx-play-circle fs-4 me-2'></i>  Video 1</div>
+                <div class="p-3 d-flex" style="border-bottom: 1px solid rgb(197, 196, 196);"><i class='bx bx-play-circle fs-4 me-2'></i>  Video 1</div>
+                <div class="p-3 d-flex" style="border-bottom: 1px solid rgb(197, 196, 196);"><i class='bx bx-play-circle fs-4 me-2'></i>  Video 1</div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const myCourseVideosEle=document.querySelector(".my-course-videos")
+    const myCourseVideosListEle=document.querySelector(".my-course-videos-list")
+    const myCourseMeterialsEle=document.querySelector(".my-course-meterials")
+    const myCourseMeterialsListEle=document.querySelector(".my-course-meterials-list")
+
+    myCourseVideosEle.addEventListener("click",()=>{
+        myCourseVideosListEle.style.display = (myCourseVideosListEle.style.display === 'block') ? 'none' : 'block';
+    })
+    myCourseMeterialsEle.addEventListener("click",()=>{
+        myCourseMeterialsListEle.style.display = (myCourseMeterialsListEle.style.display === 'block') ? 'none' : 'block';
+    })
+</script>
+{% endblock %}

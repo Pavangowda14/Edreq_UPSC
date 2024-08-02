@@ -1,0 +1,43 @@
+{% extends 'base.html' %} 
+{% block extra_css %}
+<style>
+  .col:hover {
+    transform: scale(1.05); /* Adjust the scale value as needed */
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+  }
+</style>
+{% endblock %}
+{% block content%}
+<div class="container mt-md-4 p-3" style="background: linear-gradient(90deg, rgb(39, 38, 38) 0%, rgb(146, 143, 143) 50%, rgb(255, 255, 255) 100%);">
+  <h1 class="text-white">Downloads</h1>
+</div>
+<div class="container mt-md-4">
+  <div class="row">
+    <div class="col border p-0 m-4" style="background-color: white;">
+      <div style="background-color: rgb(46, 148, 177);"><h4 class="p-4 m-0 text-center text-white fs-2" style="color: #c34003;">Static Downloads</h4></div>
+      <div class="download-topics m-0">
+        <a class="text-decoration-none text-dark" href="{% url 'static_downloads' %}"><div class="p-3 text-center h5 m-0">Essay</div></a>
+        <a class="text-decoration-none text-dark" href="#"><div class="p-3 text-center h5 m-0">GS-I</div></a>
+        <a class="text-decoration-none text-dark" href="#"><div class="p-3 text-center h5 m-0">GS-II</div></a>
+        <a class="text-decoration-none text-dark" href="#"><div class="p-3 text-center h5 m-0">GS-III</div></a>
+        <a class="text-decoration-none text-dark" href="#"><div class="p-3 text-center h5 m-0">GS-IV</div></a>
+        <a class="text-decoration-none text-dark" href="#"><div class="p-3 text-center h5 m-0">prelims</div></a>
+      </div>
+    </div>
+    <div class="col border p-0 m-4" style="background-color: white;">
+      <div style="background-color: rgb(46, 148, 177);"><h4 class="p-4 text-center text-white mb-0 fs-2">Dynamic Downloads</h4></div>
+      <div class="download-topics m-0">
+        <a class="text-decoration-none text-dark" href="#"><div class="p-3 text-center h5 m-0">Essay</div></a>
+        <a class="text-decoration-none text-dark" href="{% url 'dynamic_downloads' %}"><div class="p-3 text-center h5 m-0">GS-I</div></a>
+        <a class="text-decoration-none text-dark" href="{% url 'dynamic_downloads' %}"><div class="p-3 text-center h5 m-0">GS-II</div></a>
+        <a class="text-decoration-none text-dark" href="{% url 'dynamic_downloads' %}"><div class="p-3 text-center h5 m-0">GS-III</div></a>
+        <a class="text-decoration-none text-dark" href="{% url 'dynamic_downloads' %}"><div class="p-3 text-center h5 m-0">GS-IV</div></a>
+        <a class="text-decoration-none text-dark" href="#"><div class="p-3 text-center h5 m-0">prelims</div></a>
+      </div>
+    </div>
+  </div>
+  </div>
+<script>
+ 
+</script>
+{% endblock %}

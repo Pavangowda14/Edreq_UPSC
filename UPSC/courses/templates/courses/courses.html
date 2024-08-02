@@ -1,0 +1,75 @@
+{% extends 'base.html' %} {% load static%}
+{% block extra_css %}
+<style>
+  body{
+    background-color: #f7fafc;
+  }
+  .course-category:hover{
+    background-color: #edf0f3;
+  }
+  .selected-category {
+    background-color: rgb(46, 148, 177);
+    color: white;
+  }
+  .courses-heading{
+    background: linear-gradient(90deg, rgb(39, 38, 38) 0%, rgb(146, 143, 143) 50%, rgb(255, 255, 255) 100%);
+  }
+</style>
+{% endblock %}
+{% block content%}
+<div class="container-fluid mt-md-4 p-3 courses-heading">
+  <h1 class="text-white">EDREQ UPSC Paid Courses</h1>
+</div>
+<div class="container-fluid mt-4">
+  <div class="row">
+    <!-- Side Menu Column -->
+    <div class="col-md-3">
+      <div class="border boder-5 rounded mb-2">
+        <div class="boder rounded">
+          {% for category in categories %} {% if not category.parent_category %}
+          <a href="?category={{ category.name }}" class="text-decoration-none text-black">
+          <div class="p-4 d-flex justify-content-between {% if category.name == selected_category %}selected-category{% else %}course-category{% endif %}">
+            <h6 class="fs-5">{{ category.name }}</h6>
+            <i class='bx bx-chevron-right fs-4'></i>
+            </div>
+          </a>
+          {% endif %} {% if category.subcategories.all %}
+          <!-- subcategories -->
+          {% for subcategory in category.subcategories.all %}
+          <div class="border boder-2 rounded mb-2 p-2">
+            {{ subcategory.name }}
+          </div>
+          {% endfor %} {% endif %} {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Column -->
+    <div class="col mx-md-4 mx-sm-1">
+      {% for course in courses %}
+      <div class="row p-4 mb-2 border rounded bg-white">
+        <div class="col-md-4 p-0">
+          <img
+            src="{% static 'Images/course1.jpg' %}"
+            alt="corse1"
+            class="boder rounded img-fluid"
+            style="height: 200px; width: 100%"
+          />
+        </div>
+        <div class="col-md-8">
+          <h2>{{ course.title }}</h2>
+          <p>{{ course.description }}</p>
+          <p>25 Oct 2024 - 30 Sep 2025</p>
+          <p><b>₹30000</b></p>
+          <div class="container-fluid m-0 p-0">
+              <button class="btn btn-danger px-md-4">Explore</button>
+              <button class="btn btn-danger px-md-4">Enroll</button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

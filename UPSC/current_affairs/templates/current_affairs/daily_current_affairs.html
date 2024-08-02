@@ -1,0 +1,174 @@
+{% extends 'base.html' %} 
+{% block extra_css %}
+<style>
+  .calendar {
+  font-family: Arial, sans-serif;
+}
+
+.calendar table td {
+  text-align: center;
+  cursor: pointer;
+}
+.calendar table td:hover{
+  background-color: #c5c4c4;
+}
+.calendar table th {
+  text-align: center;
+}
+.dca-latest-article{
+  background: linear-gradient(90deg, rgb(46, 148, 177)0%, rgb(117, 241, 241) 50%, rgb(199, 236, 243) 100%);
+    color: white;
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="container-fluid mt-md-3 p-3" style="background: linear-gradient(90deg, rgb(39, 38, 38) 0%, rgb(146, 143, 143) 50%, rgb(255, 255, 255) 100%);">
+  <h1 class="text-light">Current Affairs</h1>
+</div>
+<div class="container-fluid row mt-5 lg-px-5">
+  <div class="col-md-7 me-4 mb-3 calendar px-5 ">
+    <div class="container d-flex lg-px-4 py-3 border rounded justify-content-between align-items-center text-cente dca-latest-article" >
+      <p class="h5">latest Current Affairs Article</p>
+      <button class="btn btn-danger">Click Here</button>
+    </div>
+    <div class="controls d-flex flex-column mt-3 p-4 align-items-center justify-content-center gap-2">
+      <p class="fs-5 fw-bolder">Select Year and Month</p>
+      <div class="container d-flex flex-column flex-md-row justify-content-center align-items-center gap-3">
+        <select
+          class="form-select"
+          id="yearSelect"
+          style="width: 150px"
+        ></select>
+        <select class="form-select" id="monthSelect" style="width: 150px">
+          <option value="0">January</option>
+          <option value="1">February</option>
+          <option value="2">March</option>
+          <option value="3">April</option>
+          <option value="4">May</option>
+          <option value="5">June</option>
+          <option value="6">July</option>
+          <option value="7">August</option>
+          <option value="8">September</option>
+          <option value="9">October</option>
+          <option value="10">November</option>
+          <option value="11">December</option>
+        </select>
+    </div>
+  </div>
+    <div class="mt-1 p-3 border bg-white" id="calendarContainer"></div>
+  </div>
+  <div class="col">
+    <div class="border">
+      <h3>Announcements</h3>
+    </div>
+  </div>
+</div>
+<script>
+  // Get references to year and month select elements
+  const yearSelect = document.getElementById("yearSelect");
+  const monthSelect = document.getElementById("monthSelect");
+  const calendarContainer = document.getElementById("calendarContainer");
+
+  // Get the current date
+  const currentDate = new Date();
+  const currentYear = currentDate.getFullYear();
+  const currentMonth = currentDate.getMonth();
+
+  // Populate year select with options for current and next 10 years
+  for (let i = 2023; i <= currentYear + 10; i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = i;
+    yearSelect.appendChild(option);
+  }
+
+  // Set initial values for year and month select
+  yearSelect.value = currentYear;
+  monthSelect.value = currentMonth;
+
+  // Function to update the calendar based on selected year and month
+  function updateCalendar(year, month) {
+    // Clear previous calendar content
+    calendarContainer.innerHTML = "";
+
+    // Create a new date object for the selected year and month
+    const date = new Date(year, month, 1);
+    const today = new Date();
+
+    // Create table element to represent the calendar
+    const table = document.createElement("table");
+    table.classList.add("table");
+
+    // Create table header row
+    const headerRow = document.createElement("tr");
+    ["S", "M", "T", "W", "T", "F", "S"].forEach((day) => {
+      const th = document.createElement("th");
+      th.textContent = day;
+      th.classList.add("p-md-2", "text-primary");
+      headerRow.appendChild(th);
+    });
+    table.appendChild(headerRow);
+
+    // Fill in the calendar with dates
+    const firstDayOfMonth = date.getDay();
+    const lastDayOfMonth = new Date(year, month + 1, 0).getDate();
+
+    let day = 1;
+    for (let i = 0; i < 6; i++) {
+      const row = document.createElement("tr");
+      for (let j = 0; j < 7; j++) {
+        const cell = document.createElement("td");
+        cell.classList.add("p-md-3");
+        if (i === 0 && j < firstDayOfMonth) {
+          cell.textContent = "";
+        } else if (day > lastDayOfMonth) {
+          break;
+        } else {
+          cell.textContent = day;
+          if (
+            year === today.getFullYear() &&
+            month === today.getMonth() &&
+            day === today.getDate()
+          ) {
+            cell.classList.add("text-primary", "fw-bolder");
+          }
+          cell.addEventListener("click", () => {
+            // console.log(cell.textContent);
+            const selectedDate = new Date(year, month, cell.textContent);
+            console.log(month);
+
+            const formattedDate = selectedDate.toISOString().split("T")[0];
+            console.log(formattedDate);
+            // const url = `/current_affair/${year}-${month}-${cell.textContent}`;
+            const url = "/current_affair/" + formattedDate; // Adjust the URL path as needed
+            window.location.href = url;
+          });
+          day++;
+        }
+        row.appendChild(cell);
+      }
+      table.appendChild(row);
+    }
+
+    // Append the table to the calendar container
+    calendarContainer.appendChild(table);
+    table.classList.add("table-primary");
+  }
+
+  // Initial update of the calendar
+  updateCalendar(currentYear, currentMonth);
+
+  // Add event listeners to year and month select elements
+  yearSelect.addEventListener("change", () => {
+    const selectedYear = parseInt(yearSelect.value);
+    const selectedMonth = parseInt(monthSelect.value);
+    updateCalendar(selectedYear, selectedMonth);
+  });
+
+  monthSelect.addEventListener("change", () => {
+    const selectedYear = parseInt(yearSelect.value);
+    const selectedMonth = parseInt(monthSelect.value);
+    updateCalendar(selectedYear, selectedMonth);
+  });
+</script>
+{% endblock %}

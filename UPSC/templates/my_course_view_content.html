@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+      href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <title>my-Course</title>
+    <style>
+        .content-sidebar {
+    max-width: 25%;
+    background-color: #404040;
+    transition: width 0.5s ease-in-out;
+    display: block;
+    /* overflow: auto;  */
+}
+
+.sidebar-open {
+    display: none; 
+}
+    </style>
+</head>
+<body>
+    <div class="container-fluid p-3 bg-dark" style="height:100vh;">
+    <div class="container-fluid p-3 bg-dark text-light d-flex">
+        <button class="me-3" onclick="goBack()" style="border: none; background: none; color: white; cursor: pointer;"><i class='bx bx-arrow-back fs-4'></i></button>
+        <h3>PSIR Mentorship Course for 2024 Batch 3</h3>
+    </div>
+    <div class="container-fluid d-flex bg-dark text-white" style="height: calc(100% - 65px)">
+        <div class="container p-3 m-0 content-sidebar" style="overflow-y: auto; overflow-x: hidden;">
+            <div class="">
+                <p>Content</p>
+            </div>
+            {% for _ in "x"|rjust:10 %}
+            <div class="p-3 mt-2 d-flex bg-dark"><i class='bx bx-play-circle fs-4 me-2'></i> PSIR Mentorship Course for 2024 Batch</div>
+            {% endfor %}
+        </div>
+            <div class="mt-3 content-toggle-btn">
+                <button class="btn btn-success p-1" onclick="contentToggle()"><i class='bx bxs-chevrons-right fs-5'></i></button>
+            </div>
+            <div class="container-fluid bg-dark text-white" style="flex-grow: 1;">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/EDIxXTuLnfA" frameborder="0" allowfullscreen></iframe>
+
+            <!-- <video controls style="width: 100%; height: 100%;">
+                <source src="https://youtu.be/EDIxXTuLnfA?si=fBWQYlxTerHhpiWo" type="video/mp4">
+                Your browser does not support the video tag.
+            </video> -->
+    </div>
+</div>
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+        function contentToggle(){
+            let sidebar = document.querySelector('.content-sidebar');
+            console.log(sidebar)
+            sidebar.classList.toggle('sidebar-open');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<style>
+  .dynamic-div-background:hover {
+  background-color: #edf0f3;
+  cursor: pointer;
+} 
+</style>
+{% endblock %} {% block content%}
+<div class="container mt-md-4 p-3" style="background: linear-gradient(90deg, rgb(39, 38, 38) 0%, rgb(146, 143, 143) 50%, rgb(255, 255, 255) 100%);">
+  <h1 class="text-white">Dyanmic Downloads</h1>
+</div>
+<div class="container mt-md-4">
+  <div class="row">
+    <div class="col p-0 m-3">
+      <div class="bg-white">
+      <div style="background-color: rgb(46, 148, 177);">
+        <h4 class="p-4 m-0 text-center text-white fs-2">Weekly Current Affairs</h4>
+      </div>
+      <div class="dynamic-download-topics">
+        {% for _ in "x"|rjust:5 %}
+          <div
+            class=" p-4 d-flex justify-content-between border-bottom align-items-center dynamic-downloads-list dynamic-div-background"
+            >
+            <h5>March 2024</h5>
+            <i class="bx bxs-chevron-down fs-2"></i>
+          </div>
+          <div style="display: none">
+            <ul
+              class="text-center p-0 m-0"
+              id="dynamic-downloads-list-submenu"
+            >
+            {% for _ in "x"|rjust:4 %}
+              <li
+                style="border-bottom: 1px solid #ccc"
+                class="list-group-item p-3 dynamic-div-background"
+              >
+                <a class="text-decoration-none text-danger" href="#">
+                  March Week 1 Current Affairs</a
+                >
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+    </div>
+    </div>
+    <div class="col p-0 m-3">
+      <div class="bg-white">
+      <div style="background-color: rgb(46, 148, 177);">
+        <h4 class="p-4 m-0 text-center text-white fs-2">Mains Q&A</h4>
+      </div>
+      <div class="dynamic-download-topics">
+        {% for _ in "x"|rjust:5 %}
+          <div
+            class=" p-4 d-flex justify-content-between border-bottom align-items-center dynamic-downloads-list dynamic-div-background"
+            >
+            <h5>March 2024</h5>
+            <i class="bx bxs-chevron-down fs-2"></i>
+          </div>
+          <div style="display: none">
+            <ul
+              class="text-center p-0 m-0"
+              id="dynamic-downloads-list-submenu"
+            >
+            {% for _ in "x"|rjust:4 %}
+              <li
+                style="border-bottom: 1px solid #ccc"
+                class="list-group-item p-3 dynamic-div-background"
+              >
+                <a class="text-decoration-none text-danger" href="#">
+                  March Week 1 Current Affairs</a
+                >
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+    </div>
+    </div>
+  </div>
+  
+</div>
+<script>
+ document.addEventListener("DOMContentLoaded", function () {
+  // Get all menu elements
+  const menus = document.querySelectorAll(".dynamic-downloads-list");
+  
+  // Iterate over each menu
+  menus.forEach(function (menu) {
+    // Find the corresponding submenu
+    const submenu = menu.nextElementSibling;
+    const icon=menu.querySelector("i")
+    // Add click event listener to each menu
+    menu.addEventListener("click", function () {
+      // Toggle the display of the submenu
+      submenu.style.display =
+        submenu.style.display === "block" ? "none" : "block";
+        icon.classList.toggle('bxs-chevron-down');
+        icon.classList.toggle('bxs-chevron-up');
+        
+    });
+  });
+});
+
+</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %} {% block content %}
+<form method="post" action="">
+  {% csrf_token %}
+  <div class="container border p-3 p-md-4 mt-2 mt-md-3" style="width: 500px">
+    <div class="mb-3">
+      <p><b>Sign up and start learning</b></p>
+    </div>
+    <div class="mb-3">
+      <label for="fullname" class="form-label">Full Name</label>
+      {{ form.name }}
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email address</label>
+      {{ form.email }}
+    </div>
+    <div class="mb-3">
+      <label for="mobile_number" class="form-label">Mobile Number</label>
+      {{ form.phone_number }}
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      {{ form.password1 }}
+    </div>
+    <div class="mb-3">
+      <label for="confirmpassword" class="form-label">Confirm Password</label>
+      {{ form.password2 }}
+    </div>
+    {% if form.errors %}
+    <div class="">{% for field in form %} {{ field.errors }} {% endfor %}</div>
+    {% endif %}
+
+    <div class="d-grid gap-2">
+      <button type="submit" class="btn btn-primary">Sign up</button>
+    </div>
+  </div>
+</form>
+<div class="container p-2 p-md-3 text-center" style="width: 400px">
+  <hr />
+  <p>Already have an Account? <a href="login">Sign in</a></p>
+</div>
+{% endblock %}
